@@ -2,8 +2,7 @@ source 'https://rubygems.org'
 
 gem 'rake'
 
-gem 'facter', ENV['FACTER_GEM_VERSION'], require: false
-gem 'puppet', ENV['PUPPET_GEM_VERSION'], require: false
+gem 'openvox', ENV.fetch('OPENVOX_GEM_VERSION', [">= 7.0.0", "< 10"]), :require => false
 
 group :development, :test do
   # This draws in rubocop and other useful gems for puppet tests
