@@ -1,5 +1,9 @@
 
 #### [Current]
+
+IMPORTANT NOTE: this file is no longer being maintained. Changelogs should not
+look like a git commit log: ppl can already run `git log` by themselves.
+
  * [d5d6f66](../../commit/d5d6f66) - __(Joshua Hoblitt)__ Merge pull request [#48](../../issues/48) from jhoblitt/maint/plumbing
 
 plumbing update
