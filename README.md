@@ -1,8 +1,6 @@
 Puppet smartd Module
 ====================
 
-[![Build Status](https://travis-ci.org/LeLutin/puppet-smartd.png)](https://travis-ci.org/LeLutin/puppet-smartd)
-
 #### Table of Contents
 
 1. [Overview](#overview)
