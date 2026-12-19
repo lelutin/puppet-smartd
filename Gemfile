@@ -6,7 +6,7 @@ gem 'openvox', ENV.fetch('OPENVOX_GEM_VERSION', [">= 7.0.0", "< 10"]), :require 
 
 group :development, :test do
   # This draws in rubocop and other useful gems for puppet tests
-  gem 'voxpupuli-test', '~> 13.2.0', require: false
+  gem 'voxpupuli-test', '~> 15.0.0', require: false
   # Use info from metadata.json for tests
   gem 'puppet_metadata', '< 7.0', require: false
 end
