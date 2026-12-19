@@ -217,4 +217,3 @@ Type of warning schedule, used for -M option of devicescan
   * https://linux.die.net/man/5/smartd.conf
 
 Alias of `Enum['daily', 'once', 'diminishing', 'exec']`
-
