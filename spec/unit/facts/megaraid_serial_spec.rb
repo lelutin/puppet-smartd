@@ -24,9 +24,9 @@ describe 'megaraid_serial', type: :fact do
       it 'returns the serial number using modern binary' do
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(false)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog').
-          and_return(file_fixture('megacli/version-ctrl-aall-8.07.07').read)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog')
+          .and_return(file_fixture('megacli/version-ctrl-aall-8.07.07').read)
         expect(Facter.fact(:megaraid_serial).value).to eq('SV22925366')
       end
 
@@ -34,9 +34,9 @@ describe 'megaraid_serial', type: :fact do
         it 'returns nil' do
           allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
           allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(false)
-          allow(Facter::Core::Execution).to receive(:execute).
-            with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog').
-            and_return(file_fixture('megacli/version-ctrl-aall-sm_no_serial').read)
+          allow(Facter::Core::Execution).to receive(:execute)
+            .with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog')
+            .and_return(file_fixture('megacli/version-ctrl-aall-sm_no_serial').read)
           expect(Facter.fact(:megaraid_serial).value).to be_nil
         end
       end
@@ -46,9 +46,9 @@ describe 'megaraid_serial', type: :fact do
       it 'returns the serial number using legacy binary' do
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(true)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog').
-          and_return(file_fixture('megacli/adpallinfo-aall-8.00.11').read)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog')
+          .and_return(file_fixture('megacli/adpallinfo-aall-8.00.11').read)
         expect(Facter.fact(:megaraid_serial).value).to eq('34A03AB')
       end
 
@@ -56,9 +56,9 @@ describe 'megaraid_serial', type: :fact do
         it 'returns nil' do
           allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
           allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(true)
-          allow(Facter::Core::Execution).to receive(:execute).
-            with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog').
-            and_return(file_fixture('megacli/adpallinfo-aall-8.00.11-dell_no_serial').read)
+          allow(Facter::Core::Execution).to receive(:execute)
+            .with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog')
+            .and_return(file_fixture('megacli/adpallinfo-aall-8.00.11-dell_no_serial').read)
           expect(Facter.fact(:megaraid_serial).value).to be_nil
         end
       end

@@ -24,9 +24,9 @@ describe 'megaraid_fw_version', type: :fact do
       it 'returns the version string using modern binary' do
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(false)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog').
-          and_return(file_fixture('megacli/version-ctrl-aall-8.07.07').read)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -Version -Ctrl -aALL -NoLog')
+          .and_return(file_fixture('megacli/version-ctrl-aall-8.07.07').read)
         expect(Facter.fact(:megaraid_fw_version).value).to eq('3.340.05-2939')
       end
     end
@@ -35,9 +35,9 @@ describe 'megaraid_fw_version', type: :fact do
       it 'returns the version string using legacy binary' do
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megacli_legacy)).to receive(:value).and_return(true)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog').
-          and_return(file_fixture('megacli/adpallinfo-aall-8.00.11').read)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -AdpAllInfo -aALL -NoLog')
+          .and_return(file_fixture('megacli/adpallinfo-aall-8.00.11').read)
         expect(Facter.fact(:megaraid_fw_version).value).to eq('2.120.14-2138')
       end
     end

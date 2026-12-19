@@ -19,7 +19,7 @@ describe 'smartd::params', type: :class do
               major: '6',
             },
           },
-        }
+        },
       )
     end
 

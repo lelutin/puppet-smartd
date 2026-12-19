@@ -28,9 +28,9 @@ describe 'megaraid_physical_drives', type: :fact do
         allow(Facter.fact(:kernel)).to receive(:value).and_return('Linux')
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megaraid_adapters)).to receive(:value).and_return(1)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -PDList -aALL -NoLog').
-          and_return(nil)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -PDList -aALL -NoLog')
+          .and_return(nil)
 
         expect(Facter.fact(:megaraid_physical_drives).value).to be_nil
       end
@@ -58,9 +58,9 @@ describe 'megaraid_physical_drives', type: :fact do
         allow(Facter.fact(:kernel)).to receive(:value).and_return('Linux')
         allow(Facter.fact(:megacli)).to receive(:value).and_return('/usr/bin/MegaCli')
         allow(Facter.fact(:megaraid_adapters)).to receive(:value).and_return(1)
-        allow(Facter::Core::Execution).to receive(:execute).
-          with('/usr/bin/MegaCli -PDList -aALL -NoLog').
-          and_return(file_fixture('megacli/pdlistaall').read)
+        allow(Facter::Core::Execution).to receive(:execute)
+          .with('/usr/bin/MegaCli -PDList -aALL -NoLog')
+          .and_return(file_fixture('megacli/pdlistaall').read)
 
         expect(Facter.fact(:megaraid_physical_drives).value).to eq(drives_list)
       end

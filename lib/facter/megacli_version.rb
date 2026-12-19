@@ -3,7 +3,7 @@
 Facter.add(:megacli_version) do
   megacli = Facter.value(:megacli)
   version_commands = ["#{megacli} -Version -Cli -aALL -NoLog",
-                      "#{megacli} -v -aALL -NoLog"]
+                      "#{megacli} -v -aALL -NoLog",]
 
   setcode do
     next if megacli.nil?
