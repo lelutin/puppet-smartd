@@ -4,9 +4,9 @@ require 'spec_helper'
 
 describe 'smartd', type: :class do
   shared_examples_for 'default' do |values|
-    content = (values && values[:content]) ? values[:content] : %r{^(DEFAULT -m root -M daily|^DEVICESCAN)}
-    config_file = (values && values[:config_file]) ? values[:config_file] : '/etc/smartd.conf'
-    group = (values && values[:group]) ? values[:group] : 0
+    let(:content) { (values && values[:content]) ? values[:content] : %r{^(DEFAULT -m root -M daily|^DEVICESCAN)} }
+    let(:config_file) { (values && values[:config_file]) ? values[:config_file] : '/etc/smartd.conf' }
+    let(:group) { (values && values[:group]) ? values[:group] : 0 }
 
     it { is_expected.to contain_package('smartmontools').with_ensure('installed') }
 
@@ -19,7 +19,7 @@ describe 'smartd', type: :class do
       )
     end
 
-    it "contains File[#{config_file}] with correct contents" do
+    it 'contains the configuration file with correct contents' do
       is_expected.to contain_file(config_file).with_content(content)
     end
   end
