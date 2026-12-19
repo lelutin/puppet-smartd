@@ -63,7 +63,7 @@
     },
     {
       "name": "puppetlabs/augeas_core",
-      "version_requirement": "< 2.0.0"
+      "version_requirement": "< 3.0.0"
     }
   ],
   "requirements": [
